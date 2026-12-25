@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_icons">Icônes</string>
+    <string name="tab_apply">Appliquer</string>
+    <string name="tab_missing">Absentes</string>
+    <string name="tab_about">À propos</string>
+    <string name="search_hint">Rechercher parmi %1$d icônes</string>
+    <string name="clear">Effacer</string>
+    <string name="all">Toutes</string>
+    <string name="no_result">Aucune icône ne correspond.</string>
+    <string name="close">Fermer</string>
+    <string name="apply">Appliquer</string>
+    <string name="open">Ouvrir</string>
+    <string name="apply_intro">Tes lanceurs. Si le lanceur le permet, le pack est appliqué directement ; sinon, choisis « Papirus Adaptive » comme pack d’icônes dans ses réglages.</string>
+    <string name="apply_none">Aucun lanceur trouvé.</string>
+    <string name="apply_failed">Ce lanceur a refusé. Choisis le pack d’icônes dans ses réglages.</string>
+    <string name="missing_intro">%1$d de tes applications n’ont pas d’icône dans ce pack.</string>
+    <string name="missing_none">Toutes tes applications ont une icône.</string>
+    <string name="missing_share">Partager la liste</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_text">Les icônes Papirus en icônes adaptatives Android : la forme suit ton lanceur.\n\nBasé sur Papirus Adaptive d’Osman Onur Koç (GPL-3.0) et sur Papirus Icon Pack for Android de la Papirus Development Team (Apache-2.0). Les logos appartiennent à leurs propriétaires respectifs.\n\nSans publicité, sans pistage, sans accès réseau.</string>
+    <string name="about_source">Code source</string>
+</resources>

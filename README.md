@@ -1,48 +1,50 @@
-## What is the Adaptive Icons ?
-Android 8.0 (API level 26) introduces adaptive launcher icons, which can display a variety of shapes across different device models. For example, an adaptive launcher icon can display a circular shape on one OEM device, and display a squircle on another device. Each device OEM provides a mask, which the system then uses to render all adaptive icons with the same shape. Adaptive launcher icons are also used in shortcuts, the Settings app, sharing dialogs, and the overview screen.
+# Papirus Adaptive
 
-![A variety of masks applied to an adaptive icon wireframe](https://developer.android.com/guide/practices/ui_guidelines/images/NB_Icon_Mask_Shapes_Ext_01.gif)  ![A variety of masks applied to an adaptive icon](https://developer.android.com/guide/practices/ui_guidelines/images/NB_Icon_Mask_Shapes_Ext_02.gif)
+Les icônes [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) en **icônes adaptatives** Android : la forme (cercle, squircle, carré arrondi…) suit celle de ton lanceur.
 
-**Figure 1.**  Adaptive icons support a variety of masks which vary from one device to another.
+*Papirus icons as Android adaptive icons: the shape follows your launcher. English and French UI.*
 
-You can control the look of your adaptive launcher icon by defining 2 layers, consisting of a background and a foreground. You must provide icon layers as drawables without masks or background shadows around the outline of the icon.
+![Aperçu / preview](preview.png)
 
+- **3 639 icônes adaptatives**, dont 1 532 importées de [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) et converties au style adaptatif
+- 4 803 activités reconnues, calendriers et horloges dynamiques
+- Android 8.0 et plus
+- Sans publicité, sans pistage, sans achat intégré, sans permission
 
-## Supported Launchers:
+## Installer
 
- - Rootless Pixel Launcher
- - Lawnchair Launcher (v2)
- - Hyperion Launcher
- - Lean Launcher
- - Nova Launcher
- 
- ## **FAQs:**
-**Q: Why it says Device Unsupported?**  
-**A:** Adaptive icons are introduced in Android 8.0. So, The Icon Pack only works on Android 8.0+ Devices.  
-  
-**Q: Why it is not working on my device?**  
-**A:** It mainly works on AOSP Android 8.0 Based Firmware (Lineage OS, Resurrection Remix, AEX etc.). It's not guaranteed that the icon pack will work on Devices with Custom Shell. It's not the problem of Icon Pack, It's the Problem of OEM. By the way, you can get refund.
+Télécharge l'APK dans les [Releases](../../releases/latest), installe-le, puis onglet **Appliquer**, ou choisis « Papirus Adaptive » comme pack d'icônes dans les réglages de ton lanceur. Lawnchair, Nova, Smart Launcher et ADW peuvent être réglés directement depuis l'app.
 
-## How to Use:
+L'identifiant de l'app est `io.github.nikoleos.papirusadaptive` : elle s'installe à côté de l'ancienne version (`osmanonurkoc.papirus`), qu'elle ne met pas à jour.
 
- - Rootless Pixel Launcher: Go to Launcher's Home Settings. Then Choose the Icon Pack. Change the Shape as you want. 
- - Lawnchair Launcher v2: Go to Launcher's Home Settings. Open "Theme", Then Choose The Icon Pack. Change the Shape as you want.  
- - Hyperion Launcher: Go to Launcher's Home Settings. Open "Iconography", Then Choose Icon Pack. Change the shape as you want.  
- - Nova Launcher: Go to Launcher's Settings. Open "Look & Feel", Then open "Icon Style", Choose Icon Pack. Change shape as you want.
+L'onglet **Absentes** liste tes applications sans icône, prêtes à être partagées dans une issue.
 
+## Compiler
 
+JDK 17+ et SDK Android 37.2 :
 
-## **License**
-Papirus icon theme is free and open source project distributed under the terms of the GNU General Public License, version 3. See the [`LICENSE`](LICENSE) file for details.
+```sh
+./gradlew :app:assembleDebug
+./gradlew :app:testDebugUnitTest   # charge réellement chaque icône
+```
 
-Every logo in this icon theme is owned by the respective trademark holder. We have not received approval to create these logos from any of the trademark owners, and the existence of an icon in this repository is in no way supported by the trademark owner.
+Pour une version signée, crée `keystore.properties` à la racine (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), ou définis `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 
-Where possible, we stayed true to the branding and official guidelines.
+## Importer les nouvelles icônes de papirus_icons
 
-If you are a trademark holder or application owner for one of these applications and disapprove of the icons we've created for your application, please submit an issue to this repository.
+```sh
+pip install -r tools/requirements.txt
+git clone --depth 1 https://github.com/PapirusDevelopmentTeam/papirus_icons.git ../papirus_icons
+python tools/import_papirus.py ../papirus_icons
+python tools/check_pack.py
+```
 
+L'import est purement additif : une app qui a déjà son icône la garde. `tools/adaptive.py` sépare chaque SVG en deux couches : la plaque devient un fond pleine surface et le glyphe devient le premier plan. Les icônes sans plaque sont réduites sur un fond uni.
 
+## Crédits et licences
 
+- Fork de [Papirus Adaptive](https://github.com/osmanonurkoc/papirusadaptive) d'Osman Onur Koç, sous [GPL-3.0](LICENSE).
+- Icônes importées : [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) de la Papirus Development Team, sous [Apache-2.0](LICENSES/Apache-2.0-papirus_icons.txt) ([auteurs](LICENSES/AUTHORS-papirus_icons.txt)). Elles ont été modifiées : séparées en couches et recadrées.
+- L'ensemble est distribué sous GPL-3.0.
 
- 
-  
+Les logos appartiennent à leurs propriétaires respectifs, qui n'ont ni approuvé ni parrainé ce projet.

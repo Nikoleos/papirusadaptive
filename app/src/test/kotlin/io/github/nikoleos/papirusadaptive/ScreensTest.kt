@@ -1,0 +1,60 @@
+package io.github.nikoleos.papirusadaptive
+
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "fr-w411dp-h891dp-xxhdpi")
+class ScreensTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun searchShowsTheIcon() {
+        compose.onNode(hasSetTextAction()).performTextInput("mpv")
+        compose.waitUntil(10_000) { compose.onAllNodes(hasContentDescription("mpv")).fetchSemanticsNodes().size == 1 }
+        val image = compose.onNodeWithContentDescription("mpv").captureToImage().asAndroidBitmap()
+        // The cell has an 8 dp margin; just inside it is the plate.
+        assertEquals(0xFF8D348E.toInt(), image.getPixel(image.width / 2, image.height / 6))
+    }
+
+    @Test
+    fun everyTabOpens() {
+        compose.waitUntil(20_000) { compose.onAllNodes(isIcon).fetchSemanticsNodes().size > 40 }
+        shot("icons")
+        for ((tab, name) in listOf("Appliquer" to "apply", "Absentes" to "missing", "À propos" to "about")) {
+            compose.onNodeWithText(tab).performClick()
+            shot(name)
+        }
+        compose.onNodeWithText("Code source").assertExists()
+    }
+
+    private val isIcon = SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription)
+
+    private fun shot(name: String) {
+        compose.waitForIdle()
+        val image = compose.onRoot().captureToImage().asAndroidBitmap()
+        File("build/screenshots").apply { mkdirs() }.resolve("$name.png").outputStream()
+            .use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+}

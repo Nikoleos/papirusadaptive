@@ -1,3 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Papirus Adaptive</string>
+    <string name="tab_icons">Icons</string>
+    <string name="tab_apply">Apply</string>
+    <string name="tab_missing">Missing</string>
+    <string name="tab_about">About</string>
+    <string name="search_hint">Search %1$d icons</string>
+    <string name="clear">Clear</string>
+    <string name="all">All</string>
+    <string name="no_result">No icon matches.</string>
+    <string name="close">Close</string>
+    <string name="apply">Apply</string>
+    <string name="open">Open</string>
+    <string name="apply_intro">Your launchers. Where the launcher allows it, the pack is applied directly; otherwise choose “Papirus Adaptive” as the icon pack in its settings.</string>
+    <string name="apply_none">No launcher found.</string>
+    <string name="apply_failed">This launcher refused. Pick the icon pack in its settings.</string>
+    <string name="missing_intro">%1$d of your apps have no icon in this pack.</string>
+    <string name="missing_none">All your apps are themed.</string>
+    <string name="missing_share">Share the list</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_text">Papirus icons as Android adaptive icons: the shape follows your launcher.\n\nBased on Papirus Adaptive by Osman Onur Koç (GPL-3.0) and on Papirus Icon Pack for Android by the Papirus Development Team (Apache-2.0). Logos belong to their respective owners.\n\nNo ads, no tracking, no network access.</string>
+    <string name="about_source">Source code</string>
 </resources>
