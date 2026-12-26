@@ -1,0 +1,5 @@
+* 1 532 icônes ajoutées
+* Application entièrement refaite, en français et en anglais
+* Nouvelle icône : une plume à écrire sur papyrus
+* Liste des applications sans icône
+* Boutons partager, noter et soutenir

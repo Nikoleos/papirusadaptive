@@ -45,6 +45,7 @@ L'import est purement additif : une app qui a déjà son icône la garde. `tools
 
 - Fork de [Papirus Adaptive](https://github.com/osmanonurkoc/papirusadaptive) d'Osman Onur Koç, sous [GPL-3.0](LICENSE).
 - Icônes importées : [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) de la Papirus Development Team, sous [Apache-2.0](LICENSES/Apache-2.0-papirus_icons.txt) ([auteurs](LICENSES/AUTHORS-papirus_icons.txt)). Elles ont été modifiées : séparées en couches et recadrées.
+- Pictogrammes des boutons Partager, Noter et Soutenir : [Material Design Icons](https://github.com/Templarian/MaterialDesign) de Pictogrammers, sous Apache-2.0.
 - L'ensemble est distribué sous GPL-3.0.
 
 Les logos appartiennent à leurs propriétaires respectifs, qui n'ont ni approuvé ni parrainé ce projet.

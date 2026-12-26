@@ -1,0 +1,5 @@
+* 1,532 icons added
+* App rewritten from scratch, in English and French
+* New icon: a writing quill on papyrus
+* List of apps without an icon
+* Share, rate and support buttons

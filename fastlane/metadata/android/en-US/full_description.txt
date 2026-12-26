@@ -1,0 +1,16 @@
+Papirus Adaptive brings the Papirus icons, well known on Linux, to Android as adaptive icons: circle, rounded square or squircle, they take the shape set in your launcher.
+
+* More than 3,600 icons
+* Dynamic calendars and clocks, depending on the launcher
+* Search and preview every icon
+* A list of your apps that have no icon yet, ready to share as a request
+* English and French interface
+* No ads, no tracking, no network access
+
+You need a launcher that supports icon packs. Lawnchair, Nova, Smart Launcher and ADW can be set up from the app; in others, pick "Papirus Adaptive" in the launcher's settings.
+
+This version is a fork of Papirus Adaptive by Osman Onur Koç (GPL-3.0), modernised and extended with icons from Papirus Icon Pack for Android by the Papirus Development Team (Apache-2.0). It is not an official project of the Papirus team.
+
+Logos belong to their respective owners, who have neither endorsed nor sponsored this project.
+
+Support the project: donations go to Sophonia, Nikoleos's company, which maintains this version. They are not passed on to the original author or the Papirus team.

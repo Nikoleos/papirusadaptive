@@ -43,13 +43,21 @@ class ScreensTest {
 
     @Test
     fun everyTabOpens() {
-        compose.waitUntil(20_000) { compose.onAllNodes(isIcon).fetchSemanticsNodes().size > 40 }
+        compose.waitUntil(20_000) { compose.onAllNodes(isIcon).fetchSemanticsNodes().size >= 60 }
         shot("icons")
         for ((tab, name) in listOf("Appliquer" to "apply", "Absentes" to "missing", "À propos" to "about")) {
             compose.onNodeWithText(tab).performClick()
             shot(name)
         }
         compose.onNodeWithText("Code source").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "+en")
+    fun otherLanguagesGetEnglish() {
+        compose.waitUntil(20_000) { compose.onAllNodes(isIcon).fetchSemanticsNodes().size >= 60 }
+        compose.onNodeWithText("Share").assertExists()
+        shot("icons-en")
     }
 
     @Test

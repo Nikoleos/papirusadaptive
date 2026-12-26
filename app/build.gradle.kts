@@ -25,6 +25,12 @@ android {
         buildConfigField("String", "DONATE_URL", "\"${providers.gradleProperty("donateUrl").getOrElse("")}\"")
     }
 
+    // Google's encrypted dependency list is opaque: F-Droid refuses it in an APK.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     val storePath = secret("storeFile", "KEYSTORE_FILE")
     if (storePath != null) {
         signingConfigs.create("release") {
