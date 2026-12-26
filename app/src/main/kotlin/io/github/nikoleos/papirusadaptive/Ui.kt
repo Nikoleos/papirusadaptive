@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +27,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -54,6 +57,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -116,6 +120,7 @@ private fun IconsScreen(pack: IconPack, onPick: ((String) -> Unit)?) {
         (categories.find { it.title == selected }?.icons ?: all).filter { needle in it }
     }
 
+    if (onPick == null) HomeActions()
     OutlinedTextField(
         value = query,
         onValueChange = { query = it },
@@ -154,6 +159,54 @@ private fun IconsScreen(pack: IconPack, onPick: ((String) -> Unit)?) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     PackIcon(pack, icon, 432, Modifier.size(144.dp))
                 }
+            },
+        )
+    }
+}
+
+/** Share, rate and support, on the first page as in the original app. */
+@Composable
+private fun HomeActions() {
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    var supporting by rememberSaveable { mutableStateOf(false) }
+
+    @Composable
+    fun action(icon: Int, label: Int, modifier: Modifier, onClick: () -> Unit) =
+        FilledTonalButton(onClick, modifier, contentPadding = PaddingValues(horizontal = 8.dp)) {
+            Icon(painterResource(icon), contentDescription = null, Modifier.size(18.dp))
+            Text(
+                stringResource(label), Modifier.padding(start = 6.dp),
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+        }
+
+    Row(
+        Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        action(R.drawable.ui_share, R.string.share, Modifier.weight(1f)) {
+            val text = context.getString(R.string.share_text, SOURCE_URL)
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            context.startActivity(Intent.createChooser(send, null))
+        }
+        action(R.drawable.ui_rate, R.string.rate, Modifier.weight(1f)) { uriHandler.openUri(SOURCE_URL) }
+        if (BuildConfig.DONATE_URL.isNotEmpty()) {
+            action(R.drawable.ui_support, R.string.support, Modifier.weight(1f)) { supporting = true }
+        }
+    }
+    if (supporting) {
+        AlertDialog(
+            onDismissRequest = { supporting = false },
+            icon = { Icon(painterResource(R.drawable.ui_support), contentDescription = null) },
+            title = { Text(stringResource(R.string.support_title)) },
+            text = { Text(stringResource(R.string.support_text)) },
+            dismissButton = { TextButton(onClick = { supporting = false }) { Text(stringResource(R.string.close)) } },
+            confirmButton = {
+                Button(onClick = {
+                    supporting = false
+                    uriHandler.openUri(BuildConfig.DONATE_URL)
+                }) { Text(stringResource(R.string.donate)) }
             },
         )
     }
@@ -240,5 +293,10 @@ private fun AboutScreen() {
         Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME))
         Text(stringResource(R.string.about_text))
         Button(onClick = { uriHandler.openUri(SOURCE_URL) }) { Text(stringResource(R.string.about_source)) }
+        if (BuildConfig.DONATE_URL.isNotEmpty()) {
+            Text(stringResource(R.string.support_title), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.support_text))
+            Button(onClick = { uriHandler.openUri(BuildConfig.DONATE_URL) }) { Text(stringResource(R.string.donate)) }
+        }
     }
 }

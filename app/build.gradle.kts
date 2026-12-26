@@ -21,6 +21,8 @@ android {
         targetSdk = 37
         versionCode = 100
         versionName = "3.0.0"
+        // Donation page. Empty hides every donation button, as a Play Store build needs.
+        buildConfigField("String", "DONATE_URL", "\"${providers.gradleProperty("donateUrl").getOrElse("")}\"")
     }
 
     val storePath = secret("storeFile", "KEYSTORE_FILE")

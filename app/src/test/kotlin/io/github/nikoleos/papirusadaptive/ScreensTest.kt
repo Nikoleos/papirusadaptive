@@ -1,10 +1,12 @@
 package io.github.nikoleos.papirusadaptive
 
+import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -19,6 +21,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -49,11 +52,34 @@ class ScreensTest {
         compose.onNodeWithText("Code source").assertExists()
     }
 
+    @Test
+    fun homeActionsOpenTheRightPlace() {
+        val started = shadowOf(compose.activity)
+        compose.onNodeWithText("Partager").performClick()
+        val chooser = started.nextStartedActivity
+        assertEquals(Intent.ACTION_CHOOSER, chooser.action)
+        compose.onNodeWithText("Noter").performClick()
+        assertEquals("https://github.com/Nikoleos/papirusadaptive", started.nextStartedActivity.dataString)
+
+        if (BuildConfig.DONATE_URL.isEmpty()) {
+            compose.onNodeWithText("Soutenir").assertDoesNotExist()
+        } else {
+            compose.onNodeWithText("Soutenir").performClick()
+            compose.waitForIdle()
+            save("support", compose.onNode(isDialog()).captureToImage().asAndroidBitmap())
+            compose.onNodeWithText("Faire un don").performClick()
+            assertEquals(BuildConfig.DONATE_URL, started.nextStartedActivity.dataString)
+        }
+    }
+
     private val isIcon = SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription)
 
     private fun shot(name: String) {
         compose.waitForIdle()
-        val image = compose.onRoot().captureToImage().asAndroidBitmap()
+        save(name, compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+
+    private fun save(name: String, image: Bitmap) {
         File("build/screenshots").apply { mkdirs() }.resolve("$name.png").outputStream()
             .use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }

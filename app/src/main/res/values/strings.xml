@@ -20,5 +20,12 @@
     <string name="missing_share">Share the list</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_text">Papirus icons as Android adaptive icons: the shape follows your launcher.\n\nBased on Papirus Adaptive by Osman Onur Koç (GPL-3.0) and on Papirus Icon Pack for Android by the Papirus Development Team (Apache-2.0). Logos belong to their respective owners.\n\nNo ads, no tracking, no network access.</string>
+    <string name="share">Share</string>
+    <string name="share_text">Papirus Adaptive, Papirus icons that follow the shape of your launcher: %1$s</string>
+    <string name="rate">Rate</string>
+    <string name="support">Support</string>
+    <string name="support_title">Support the project</string>
+    <string name="support_text">Donations go to Sophonia, Nikoleos’s company, which maintains this version. They are not passed on to the original author or the Papirus team.</string>
+    <string name="donate">Donate</string>
     <string name="about_source">Source code</string>
 </resources>
