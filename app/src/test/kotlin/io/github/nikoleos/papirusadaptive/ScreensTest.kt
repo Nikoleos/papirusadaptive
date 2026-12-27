@@ -59,6 +59,9 @@ class ScreensTest {
         compose.waitUntil(20_000) { compose.onAllNodes(isIcon).fetchSemanticsNodes().size >= 60 }
         compose.onNodeWithText("Share").assertExists()
         shot("icons-en")
+        compose.onNodeWithText("Apply").performClick()
+        compose.onNodeWithText("To use the icon pack", substring = true).assertIsDisplayed()
+        shot("apply-en")
     }
 
     @Test

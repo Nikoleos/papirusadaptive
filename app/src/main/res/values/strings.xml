@@ -12,6 +12,7 @@
     <string name="close">Close</string>
     <string name="apply">Apply</string>
     <string name="open">Open</string>
+    <string name="apply_requirement">To use the icon pack, you must have a launcher installed that supports icon packs.</string>
     <string name="apply_intro">Your launchers. Where the launcher allows it, the pack is applied directly; otherwise choose “Papirus Adaptive” as the icon pack in its settings.</string>
     <string name="apply_none">No launcher found.</string>
     <string name="apply_failed">This launcher refused. Pick the icon pack in its settings.</string>

@@ -240,6 +240,11 @@ private fun ApplyScreen() {
     LazyColumn(Modifier.fillMaxSize()) {
         item {
             Text(
+                stringResource(R.string.apply_requirement),
+                Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
                 stringResource(if (launchers.isEmpty()) R.string.apply_none else R.string.apply_intro),
                 Modifier.padding(16.dp),
             )

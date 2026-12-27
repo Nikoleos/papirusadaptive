@@ -11,6 +11,7 @@
     <string name="close">Fermer</string>
     <string name="apply">Appliquer</string>
     <string name="open">Ouvrir</string>
+    <string name="apply_requirement">Pour utiliser le pack d’icônes, un lanceur compatible avec les packs d’icônes doit être installé.</string>
     <string name="apply_intro">Tes lanceurs. Si le lanceur le permet, le pack est appliqué directement ; sinon, choisis « Papirus Adaptive » comme pack d’icônes dans ses réglages.</string>
     <string name="apply_none">Aucun lanceur trouvé.</string>
     <string name="apply_failed">Ce lanceur a refusé. Choisis le pack d’icônes dans ses réglages.</string>
