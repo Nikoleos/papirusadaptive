@@ -24,5 +24,11 @@ for f in ('appfilter.xml', 'drawable.xml'):
             comps += 1
             if c in seen: errors.append(f'duplicate {c}')
             seen.add(c)
+by_category = collections.defaultdict(set)
+for e in ET.parse(RES / 'xml/drawable.xml').getroot():
+    if e.tag == 'category': title = e.get('title')
+    elif e.tag == 'item': by_category[title].add(e.get('drawable'))
+new = by_category.pop('New', set())
+errors += [f'{d}: only in New' for d in new - set().union(*by_category.values())]
 print(f'{comps} activities, {len(list((RES / "drawable-anydpi-v26").glob("*.xml")))} adaptive icons')
 if errors: sys.exit('\n'.join(errors))

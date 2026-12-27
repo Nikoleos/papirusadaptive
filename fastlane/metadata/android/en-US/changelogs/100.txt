@@ -1,4 +1,4 @@
-* 1,532 icons added
+* 1,532 icons added, gathered in the "New" category
 * App rewritten from scratch, in English and French
 * New icon: a writing quill on papyrus
 * List of apps without an icon

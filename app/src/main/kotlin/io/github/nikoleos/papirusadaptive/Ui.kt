@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
@@ -114,7 +115,7 @@ private fun IconsScreen(pack: IconPack, onPick: ((String) -> Unit)?) {
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var shown by rememberSaveable { mutableStateOf<String?>(null) }
 
-    val all = remember(categories) { categories.flatMap { it.icons }.distinct() }
+    val all = remember(categories) { categories.filter { it.title != "New" }.flatMap { it.icons }.distinct() }
     val icons = remember(categories, query, selected) {
         val needle = query.trim().lowercase().replace(' ', '_')
         (categories.find { it.title == selected }?.icons ?: all).filter { needle in it }
@@ -140,6 +141,8 @@ private fun IconsScreen(pack: IconPack, onPick: ((String) -> Unit)?) {
     }
     LazyVerticalGrid(
         columns = GridCells.Adaptive(64.dp),
+        // A new list starts at its top; the grid would otherwise follow the icon that was on screen.
+        state = rememberSaveable(selected, query, saver = LazyGridState.Saver) { LazyGridState() },
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(12.dp),
     ) {

@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.hasContentDescription
@@ -58,6 +59,20 @@ class ScreensTest {
         compose.waitUntil(20_000) { compose.onAllNodes(isIcon).fetchSemanticsNodes().size >= 60 }
         compose.onNodeWithText("Share").assertExists()
         shot("icons-en")
+    }
+
+    @Test
+    fun newCategoryShowsRecentIcons() {
+        compose.waitUntil(20_000) { compose.onAllNodes(isIcon).fetchSemanticsNodes().size >= 60 }
+        compose.onNodeWithText("New").performClick()
+        val first = IconPack(compose.activity).categories().first { it.title == "New" }.icons.first().replace('_', ' ')
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(hasContentDescription(first)).fetchSemanticsNodes().size == 1 &&
+                compose.onAllNodes(isIcon).fetchSemanticsNodes().size >= 60
+        }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription(first).assertIsDisplayed()
+        shot("new")
     }
 
     @Test
