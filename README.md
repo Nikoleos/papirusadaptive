@@ -19,6 +19,12 @@ L'identifiant de l'app est `io.github.nikoleos.papirusadaptive` : elle s'install
 
 L'onglet **Absentes** liste tes applications sans icône, prêtes à être partagées dans une issue.
 
+## Soutenir le projet
+
+Les dons sont reçus par Sophonia, l'entreprise de Nikoleos, qui maintient cette version. Ils ne sont pas reversés à l'auteur d'origine ni à l'équipe Papirus : **[ko-fi.com/nikoleos](https://ko-fi.com/nikoleos)**
+
+*Donations go to Sophonia, Nikoleos's company, which maintains this version. They are not passed on to the original author or the Papirus team.*
+
 ## Compiler
 
 JDK 17+ et SDK Android 37.2 :
