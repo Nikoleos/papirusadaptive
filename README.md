@@ -1,42 +1,43 @@
 # Papirus Adaptive
 
-Les icônes [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) en **icônes adaptatives** Android : la forme (cercle, squircle, carré arrondi…) suit celle de ton lanceur.
+**English** | [Français](README.fr.md)
 
-*Papirus icons as Android adaptive icons: the shape follows your launcher. English and French UI.*
+[Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) icons as Android **adaptive icons**: the shape (circle, squircle, rounded square…) follows your launcher.
 
-![Aperçu / preview](preview.png)
+![Preview](preview.png)
 
-- **3 639 icônes adaptatives**, dont 1 532 importées de [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) et converties au style adaptatif
-- 4 803 activités reconnues, calendriers et horloges dynamiques
-- Android 8.0 et plus
-- Sans publicité, sans pistage, sans achat intégré, sans permission
+- **3,639 adaptive icons**, 1,532 of them imported from [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) and converted to the adaptive style
+- 4,803 supported activities, dynamic calendars and clocks
+- English and French interface
+- Android 8.0 and later
+- No ads, no tracking, no in-app purchases, no permissions
 
-## Installer
+## Install
 
-Télécharge l'APK dans les [Releases](../../releases/latest), installe-le, puis onglet **Appliquer**, ou choisis « Papirus Adaptive » comme pack d'icônes dans les réglages de ton lanceur. Lawnchair, Nova, Smart Launcher et ADW peuvent être réglés directement depuis l'app.
+You need a launcher that supports icon packs.
 
-L'identifiant de l'app est `io.github.nikoleos.papirusadaptive` : elle s'installe à côté de l'ancienne version (`osmanonurkoc.papirus`), qu'elle ne met pas à jour.
+Download the APK from the [Releases](../../releases/latest), install it, then open the **Apply** tab, or pick “Papirus Adaptive” as the icon pack in your launcher's settings. Lawnchair, Nova, Smart Launcher and ADW can be set up directly from the app.
 
-L'onglet **Absentes** liste tes applications sans icône, prêtes à être partagées dans une issue.
+The application ID is `io.github.nikoleos.papirusadaptive`: it installs alongside the old version (`osmanonurkoc.papirus`) and does not update it.
 
-## Soutenir le projet
+The **Missing** tab lists your apps that have no icon yet, ready to be shared in an [issue](../../issues).
 
-Les dons sont reçus par Sophonia, l'entreprise de Nikoleos, qui maintient cette version. Ils ne sont pas reversés à l'auteur d'origine ni à l'équipe Papirus : **[ko-fi.com/nikoleos](https://ko-fi.com/nikoleos)**
+## Support the project
 
-*Donations go to Sophonia, Nikoleos's company, which maintains this version. They are not passed on to the original author or the Papirus team.*
+Donations go to Sophonia, Nikoleos's company, which maintains this version. They are not passed on to the original author or the Papirus team: **[ko-fi.com/nikoleos](https://ko-fi.com/nikoleos)**
 
-## Compiler
+## Build
 
-JDK 17+ et SDK Android 37.2 :
+JDK 17+ and Android SDK 37.2:
 
 ```sh
 ./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest   # charge réellement chaque icône
+./gradlew :app:testDebugUnitTest   # really loads every icon
 ```
 
-Pour une version signée, crée `keystore.properties` à la racine (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), ou définis `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+For a signed build, create `keystore.properties` at the root (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`), or set `KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
 
-## Importer les nouvelles icônes de papirus_icons
+## Import new icons from papirus_icons
 
 ```sh
 pip install -r tools/requirements.txt
@@ -45,13 +46,13 @@ python tools/import_papirus.py ../papirus_icons
 python tools/check_pack.py
 ```
 
-L'import est purement additif : une app qui a déjà son icône la garde. `tools/adaptive.py` sépare chaque SVG en deux couches : la plaque devient un fond pleine surface et le glyphe devient le premier plan. Les icônes sans plaque sont réduites sur un fond uni.
+The import only adds: an app that already has an icon keeps it. `tools/adaptive.py` splits each SVG into two layers: the plate becomes a full-bleed background and the glyph becomes the foreground. Icons without a plate are scaled down onto a plain background.
 
-## Crédits et licences
+## Credits and licenses
 
-- Fork de [Papirus Adaptive](https://github.com/osmanonurkoc/papirusadaptive) d'Osman Onur Koç, sous [GPL-3.0](LICENSE).
-- Icônes importées : [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) de la Papirus Development Team, sous [Apache-2.0](LICENSES/Apache-2.0-papirus_icons.txt) ([auteurs](LICENSES/AUTHORS-papirus_icons.txt)). Elles ont été modifiées : séparées en couches et recadrées.
-- Pictogrammes des boutons Partager, Noter et Soutenir : [Material Design Icons](https://github.com/Templarian/MaterialDesign) de Pictogrammers, sous Apache-2.0.
-- L'ensemble est distribué sous GPL-3.0.
+- Fork of [Papirus Adaptive](https://github.com/osmanonurkoc/papirusadaptive) by Osman Onur Koç, under [GPL-3.0](LICENSE).
+- Imported icons: [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) by the Papirus Development Team, under [Apache-2.0](LICENSES/Apache-2.0-papirus_icons.txt) ([authors](LICENSES/AUTHORS-papirus_icons.txt)). They were modified: split into layers and reframed.
+- Glyphs of the Share, Rate and Support buttons: [Material Design Icons](https://github.com/Templarian/MaterialDesign) by Pictogrammers, under Apache-2.0.
+- The whole is distributed under GPL-3.0.
 
-Les logos appartiennent à leurs propriétaires respectifs, qui n'ont ni approuvé ni parrainé ce projet.
+Logos belong to their respective owners, who have neither endorsed nor sponsored this project.
