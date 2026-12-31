@@ -411,6 +411,7 @@
     <item component="ComponentInfo{com.sec.android.app.sbrowser/com.sec.android.app.sbrowser.SBrowserMainActivity}" drawable="browser3" />
     <item component="ComponentInfo{com.samsung.android.calendar/com.android.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
     <item component="ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity}" prefix="logo_calendar_" />
     <calendar component="ComponentInfo{com.samsung.android.calendar/com.android.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.sec.android.app.calculator/com.sec.android.app.calculator.calculator.Calculator}" drawable="calculator2" />
     <item component="ComponentInfo{com.sec.android.app.calculator/com.sec.android.app.calculator.Calculator}" drawable="calculator2" />
@@ -2839,25 +2840,45 @@
     <item component="ComponentInfo{com.transsion.calculator/com.transsion.calculator.Calculator}" drawable="calculator3" />
     <item component="ComponentInfo{com.vivo.calculator/com.vivo.calculator.Calculator}" drawable="calculator3" />
     <item component="ComponentInfo{cn.nubia.calendar.preset/cn.nubia.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{cn.nubia.calendar.preset/cn.nubia.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.android.calendar/com.android.calendar.ChooserActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.android.calendar/com.android.calendar.ChooserActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.android.calendar/com.android.calendar.LaunchActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.android.calendar/com.android.calendar.LaunchActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.android.calendar/com.android.calendar..timeline.EventListWithStartTime}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.android.calendar/com.android.calendar..timeline.EventListWithStartTime}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.android.calendar/com.meizu.flyme.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.android.calendar/com.meizu.flyme.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.bbk.calendar/com.bbk.calendar.MainActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.bbk.calendar/com.bbk.calendar.MainActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.blackberry.calendar/com.blackberry.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.blackberry.calendar/com.blackberry.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.boxer.calendar/com.android.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.boxer.calendar/com.android.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.fineos.calendar/com.fineos.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.fineos.calendar/com.fineos.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.google.android.calendar/com.android.calendar.HtcCalendarProvider}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.google.android.calendar/com.android.calendar.HtcCalendarProvider}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.google.android.calendar/com.android.calendar.LaunchActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.google.android.calendar/com.android.calendar.LaunchActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.htc.calendar/com.htc.calendar.CalendarCarouselActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.htc.calendar/com.htc.calendar.CalendarCarouselActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.htc.calendar/com.htc.calendar.LaunchActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.htc.calendar/com.htc.calendar.LaunchActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.lenovo.calendar/com.lenovo.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.lenovo.calendar/com.lenovo.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.lenovo.calendar/com.lenovo.calendar.SplashActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.lenovo.calendar/com.lenovo.calendar.SplashActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.tct.calendar/com.tct.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.tct.calendar/com.tct.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.yulong.android.calendar/com.yulong.android.calendar.ui.base.LaunchActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.yulong.android.calendar/com.yulong.android.calendar.ui.base.LaunchActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.xiaomi.calendar/com.android.calendar.homepage.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{com.xiaomi.calendar/com.android.calendar.homepage.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{org.lineageos.etar/com.android.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.lineageos.etar/com.android.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{ws.xsoh.etar/com.android.calendar.AllInOneActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{ws.xsoh.etar/com.android.calendar.AllInOneActivity}" prefix="logo_calendar_" />
     <item component="ComponentInfo{com.acer.deskclock/com.acer.deskclock.DeskClock}" drawable="clock01" />
     <item component="ComponentInfo{com.android.alarmclock/com.android.alarmclock.AlarmClock}" drawable="clock01" />
     <item component="ComponentInfo{com.android.alarmclock/com.meizu.flyme.alarmclock.DeskClock}" drawable="clock01" />
@@ -4954,4 +4975,46 @@
     <item component="ComponentInfo{com.samsung.android.app.spage/com.samsung.android.app.spage.main.LauncherActivity}" drawable="samsung_o" />
     <item component="ComponentInfo{com.samsung.android.samsungpass/com.samsung.android.samsungpass.launcher.EntryLauncher}" drawable="samsung_pass" />
     <item component="ComponentInfo{com.samsung.android.app.tips/com.samsung.android.app.tips.TipsMainActivity}" drawable="samsung_tips" />
+
+    <!-- Fossify Calendar: one activity per icon colour -->
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Red}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Red}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Pink}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Pink}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Purple}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Purple}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Deep_purple}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Deep_purple}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Indigo}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Indigo}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Blue}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Blue}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Light_blue}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Light_blue}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Cyan}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Cyan}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Teal}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Teal}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Green}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Green}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Light_green}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Light_green}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Lime}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Lime}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Yellow}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Yellow}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Amber}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Amber}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Orange}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Orange}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Deep_orange}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Deep_orange}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Brown}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Brown}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Blue_grey}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Blue_grey}" prefix="logo_calendar_" />
+    <item component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Grey_black}" drawable="logo_calendar_29" />
+    <calendar component="ComponentInfo{org.fossify.calendar/org.fossify.calendar.activities.SplashActivity.Grey_black}" prefix="logo_calendar_" />
 </resources>

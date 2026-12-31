@@ -19,8 +19,8 @@ android {
         applicationId = "io.github.nikoleos.papirusadaptive"
         minSdk = 26
         targetSdk = 37
-        versionCode = 100
-        versionName = "3.0.0"
+        versionCode = 101
+        versionName = "3.0.1"
         // Donation page. Empty hides every donation button, as a Play Store build needs.
         buildConfigField("String", "DONATE_URL", "\"${providers.gradleProperty("donateUrl").getOrElse("")}\"")
     }

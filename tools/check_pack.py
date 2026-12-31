@@ -24,6 +24,14 @@ for f in ('appfilter.xml', 'drawable.xml'):
             comps += 1
             if c in seen: errors.append(f'duplicate {c}')
             seen.add(c)
+# Launchers only show today's date for activities that also have a <calendar> entry.
+root = ET.parse(RES / 'xml/appfilter.xml').getroot()
+dated = [e.get('component') for e in root.iter('calendar')]
+errors += [f'duplicate calendar {c}' for c, n in collections.Counter(dated).items() if n > 1]
+errors += [f'no <calendar> for {e.get("component")}' for e in root.iter('item')
+           if e.get('drawable').startswith('logo_calendar_') and e.get('component') not in dated]
+errors += [f'missing {p}{d}' for p in {e.get('prefix') for e in root.iter('calendar')} for d in range(1, 32)
+           if f'{p}{d}' not in have['drawable']]
 by_category = collections.defaultdict(set)
 for e in ET.parse(RES / 'xml/drawable.xml').getroot():
     if e.tag == 'category': title = e.get('title')
