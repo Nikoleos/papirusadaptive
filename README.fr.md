@@ -6,18 +6,34 @@ Les icônes [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-the
 
 ![Aperçu](preview.png)
 
+<p>
+  <img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/1_home.png" alt="Écran d'accueil avec le pack appliqué" width="30%">
+  <img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/2_icons.png" alt="Liste des icônes dans l'app" width="30%">
+  <img src="fastlane/metadata/android/fr-FR/images/phoneScreenshots/3_shapes.png" alt="Les mêmes icônes dans plusieurs formes" width="30%">
+</p>
+
 - **3 639 icônes adaptatives**, dont 1 532 importées de [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) et converties au style adaptatif
-- 4 803 activités reconnues, calendriers et horloges dynamiques
+- 4 823 activités reconnues
+- Horloges dynamiques, et calendriers à la date du jour (Google Agenda, Fossify Calendar, Etar et d'autres)
+- Interface en français et en anglais
 - Android 8.0 et plus
 - Sans publicité, sans pistage, sans achat intégré, sans permission
 
 ## Installer
 
-Télécharge l'APK dans les [Releases](../../releases/latest), installe-le, puis onglet **Appliquer**, ou choisis « Papirus Adaptive » comme pack d'icônes dans les réglages de ton lanceur. Lawnchair, Nova, Smart Launcher et ADW peuvent être réglés directement depuis l'app.
+Il te faut un lanceur compatible avec les packs d'icônes.
+
+Télécharge l'APK dans les [Releases](../../releases/latest), installe-le, puis ouvre l'onglet **Appliquer**, ou choisis « Papirus Adaptive » comme pack d'icônes dans les réglages de ton lanceur. Lawnchair, Nova, Smart Launcher et ADW peuvent être réglés directement depuis l'app.
 
 L'identifiant de l'app est `io.github.nikoleos.papirusadaptive` : elle s'installe à côté de l'ancienne version (`osmanonurkoc.papirus`), qu'elle ne met pas à jour.
 
-L'onglet **Absentes** liste tes applications sans icône, prêtes à être partagées dans une issue.
+L'onglet **Absentes** liste tes applications sans icône, prêtes à être partagées dans les [discussions](../../discussions).
+
+## Questions et idées
+
+Pose tes questions, propose des icônes ou montre ton écran d'accueil dans les [discussions](../../discussions). Pour un bug, ouvre une [issue](../../issues). Le français et l'anglais sont les bienvenus.
+
+Une icône de calendrier reste bloquée sur un jour ? Une icône choisie à la main dans le lanceur ne change pas : remets l'icône par défaut du pack.
 
 ## Soutenir le projet
 

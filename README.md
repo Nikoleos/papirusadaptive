@@ -6,8 +6,15 @@
 
 ![Preview](preview.png)
 
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" alt="Home screen with the pack applied" width="30%">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_icons.png" alt="Icon list in the app" width="30%">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_shapes.png" alt="The same icons in several shapes" width="30%">
+</p>
+
 - **3,639 adaptive icons**, 1,532 of them imported from [papirus_icons](https://github.com/PapirusDevelopmentTeam/papirus_icons) and converted to the adaptive style
-- 4,803 supported activities, dynamic calendars and clocks
+- 4,823 supported activities
+- Dynamic clocks, and calendars that show today's date (Google Calendar, Fossify Calendar, Etar and others)
 - English and French interface
 - Android 8.0 and later
 - No ads, no tracking, no in-app purchases, no permissions
@@ -20,7 +27,13 @@ Download the APK from the [Releases](../../releases/latest), install it, then op
 
 The application ID is `io.github.nikoleos.papirusadaptive`: it installs alongside the old version (`osmanonurkoc.papirus`) and does not update it.
 
-The **Missing** tab lists your apps that have no icon yet, ready to be shared in an [issue](../../issues).
+The **Missing** tab lists your apps that have no icon yet, ready to be shared in the [discussions](../../discussions).
+
+## Questions and ideas
+
+Ask questions, suggest icons or show your home screen in the [discussions](../../discussions). For a bug, open an [issue](../../issues). English and French are both welcome.
+
+A calendar icon stuck on one day? Icons picked by hand in the launcher do not change: go back to the pack's default icon.
 
 ## Support the project
 
